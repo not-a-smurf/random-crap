@@ -1,0 +1,109 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mandarin in 16 weeks</title>
+<meta name="claude:search" content="A 16-week self-study Mandarin plan with daily checklists. Tick off tasks for each of 112 days and follow links to free resources. Looks like Chinese character practice paper.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7faf7;--card:#fff;--ink:#17201b;--mute:#56645b;--grid:#8fbf9f;--seal:#b7282e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211c;--ink:#e6efe8;--mute:#9db0a3;--grid:#3d6b4d;--seal:#ff7a75;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101613;--card:#18211c;--ink:#e6efe8;--mute:#9db0a3;--grid:#3d6b4d;--seal:#ff7a75;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:16px}
+header{display:flex;gap:14px;align-items:center}
+.zi{width:84px;height:84px;flex:none;border:2px solid var(--grid);display:grid;place-items:center;font:600 52px 'Noto Serif SC',serif;color:var(--seal);background:linear-gradient(var(--grid),var(--grid)) 50%/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 50%/100% 1px no-repeat var(--card)}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem;margin:20px 0 4px}p{margin:4px 0;color:var(--mute)}
+progress{width:100%;accent-color:var(--seal)}
+nav{display:flex;gap:8px;margin:12px 0}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--grid);padding:8px 12px}
+select{flex:1;min-width:0}
+label{display:flex;gap:12px;padding:12px;background:var(--card);border-bottom:1px solid var(--grid)}
+input{width:22px;height:22px;flex:none;accent-color:var(--seal)}
+input:checked+span{color:var(--mute);text-decoration:line-through}
+a{color:var(--seal)}li{margin:6px 0}
+summary{font-weight:600;margin-top:20px}
+</style>
+<main>
+<header><div class="zi" id="zi" aria-hidden="true">一</div><div><h1>Mandarin in 16 weeks</h1><p id="status">Loading your progress…</p></div></header>
+<progress id="bar" max="112" value="0"></progress><p id="count"></p>
+<nav><button id="prev" aria-label="Previous day">‹</button><select id="sel" aria-label="Day"></select><button id="next" aria-label="Next day">›</button></nav>
+<h2 id="title"></h2><p id="goal"></p>
+<div id="list"></div>
+<details><summary>Where to find everything</summary><ul>
+<li>Apps (search your app store): HelloChinese, Anki (iPhone: AnkiMobile; Android: AnkiDroid), Pleco, Du Chinese</li>
+<li>Decks: <a href="https://ankiweb.net/shared/info/1703580298">HSK 1</a> (day 1), <a href="https://ankiweb.net/shared/info/223368909">HSK 2</a> (day 31), <a href="https://hskstory.com/anki/hsk-3">HSK 3</a> (day 51)</li>
+<li>YouTube: <a href="https://www.youtube.com/results?search_query=Learn+Chinese+with+Litao+pinyin+tones">Litao</a>, <a href="https://www.youtube.com/results?search_query=Yoyo+Chinese+beginner">Yoyo Chinese</a>, <a href="https://www.youtube.com/results?search_query=Lazy+Chinese+superbeginner">Lazy Chinese</a>, <a href="https://www.youtube.com/results?search_query=Mandarin+Corner">Mandarin Corner</a>, <a href="https://www.youtube.com/results?search_query=pinyin+chart+with+audio">pinyin chart</a></li>
+<li>Grammar: <a href="https://resources.allsetlearning.com/chinese/grammar/">Chinese Grammar Wiki</a></li>
+<li>Stroke order: Pleco, or search the character plus “stroke order”</li>
+<li>Speaking: italki or Preply (paid tutors), HelloTalk or Tandem (free exchange)</li>
+</ul></details>
+<details><summary>Checkpoints</summary><ul>
+<li>Week 2: read any pinyin syllable aloud</li>
+<li>Week 6: 300 words, 100 handwritten characters, introduce yourself</li>
+<li>Week 11: 550 words, 5-minute conversation</li>
+<li>Week 16: 800+ words, read 500 characters, write 250, talk for 15 minutes</li>
+</ul></details>
+</main>
+<script>
+const early=['Install the apps, add the pinyin keyboard, hear the 4 tones','Drill 1st and 4th tones (mā, mà)','Drill 2nd and 3rd tones (má, mǎ)','Neutral tone; record all five','Vowels a o e i u ü','Initials b p m f, d t n l','Initials g k h; review the week','Initials j q x','Initials zh ch sh r','Initials z c s; compare with zh ch sh','Finals ai ei ao ou an en ang eng','Finals ia ie ua uo iu ui and the rest','Tone pairs and the double 3rd tone rule','Test 20 random syllables; record an introduction'];
+// week 3 onward: topic | grammar
+const weeks=['greetings and names|是 (shì) sentences','numbers and age|measure words','family|possession with 的 and 有','time and dates|time words before the verb','food and drink|要 and 想','daily routine|了 for completed actions','places and directions|在 for location','shopping and prices|questions with 多少','hobbies|喜欢 and 会','work and study|能, 会 and 可以','travel|过 for past experience','plans|要是…就','telling a story|ordering events with 先…然后','full review|your weakest points'];
+const zi='一口好人家年吃天在买爱学行心说中';
+function tasks(d){
+ const w=Math.ceil(d/7),k=(d-1)%7;
+ const anki=d<=100?`Anki: all reviews + 10 new HSK ${d<=30?1:d<=50?2:3} cards`:'Anki: reviews only';
+ if(w<3)return[early[d-1],anki,'Litao or pinyin chart video, 20 min','Shadow out loud, 15 min','Write 3 characters with stroke order'];
+ const [topic,gram]=weeks[w-3].split('|');
+ const mission=[`Learn 10 phrases about ${topic}; say each 5 times`,`Read up on ${gram}; write 5 example sentences`,`Record 1 minute about ${topic}; replay and fix tones`,`Find a video about ${topic}; note 5 new words`,`Role-play ${topic}, both sides, out loud`,`Write ${w<7?3:6} sentences about ${topic} from memory`,`Weekly review: redo missed cards and retell ${topic} without notes`][k];
+ let t;
+ if(w<7)t=[anki+' (25 min)','HelloChinese, 35 min','Write 5 characters, 20 min',(w<5?'Yoyo Chinese or ':'')+'Lazy Chinese superbeginner, 25 min','Shadow out loud, 15 min'];
+ else if(w<12)t=[anki+' (25 min)','HelloChinese, 20 min','Du Chinese: 1 story, then reread aloud','Lazy Chinese or Mandarin Corner, 25 min','Type 5 sentences and get them checked','Write 5 characters'];
+ else t=[anki+' (25 min)','Chinese-only listening, 30 min','Du Chinese: 1 story','Shadow out loud, 15 min',k==1||k==5?'Handwrite a short paragraph':'Type a short paragraph'];
+ if(w>=7&&(w<12?[1,4]:[0,2,5]).includes(k))t.push('Tutor or exchange session: ask to practice '+topic);
+ return[mission,...t];
+}
+const $=id=>document.getElementById(id);
+let done={},day=1,save=null,ready=false,jumped=false;
+const full=d=>tasks(d).every((_,i)=>done[d+'-'+i]);
+for(let d=1;d<=112;d++)$('sel').add(new Option('Day '+d,d));
+function render(){
+ const w=Math.ceil(day/7);
+ let n=0;for(let d=1;d<=112;d++){const f=full(d);n+=f;$('sel').options[d-1].text=`Week ${Math.ceil(d/7)}, day ${d}${f?' ✓':''}`}
+ $('sel').value=day;$('bar').value=n;$('count').textContent=`${n} of 112 days complete`;
+ $('zi').textContent=zi[w-1];
+ $('title').textContent=`Day ${day}: ${w<3?'sounds':weeks[w-3].split('|')[0]}`;
+ $('goal').textContent=tasks(day)[0]&&(w<3?'Goal: get the sounds right before the words.':'Grammar this week: '+weeks[w-3].split('|')[1]);
+ $('list').replaceChildren(...tasks(day).map((t,i)=>{
+  const l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');
+  c.type='checkbox';c.checked=!!done[day+'-'+i];c.disabled=!ready;s.textContent=t;
+  c.onchange=()=>{done[day+'-'+i]=c.checked;render();save(w)};
+  l.append(c,s);return l}));
+}
+function jump(){if(jumped)return;jumped=true;while(day<112&&full(day))day++}
+$('sel').onchange=e=>{day=+e.target.value;render()};
+$('prev').onclick=()=>{day=Math.max(1,day-1);render()};
+$('next').onclick=()=>{day=Math.min(112,day+1);render()};
+const week=w=>Object.fromEntries(Object.entries(done).filter(([k])=>Math.ceil(parseInt(k)/7)==w));
+function local(){
+ try{done=JSON.parse(localStorage.getItem('zh16'))||{}}catch(e){}
+ save=()=>{try{localStorage.setItem('zh16',JSON.stringify(done))}catch(e){$('status').textContent='Could not save on this device.'}};
+ ready=true;jump();$('status').textContent='Progress saves on this device only.';render();
+}
+render();
+(async()=>{
+ const db=window.claude&&await claude.use('db'),user=db&&await claude.use('user');
+ const id=user&&await user.id();
+ if(!id)return local();
+ const col=db.collection('data/users/'+id),queue={};
+ const fail=()=>$('status').textContent='Could not reach saved progress. Reload to try again.';
+ const timer=setTimeout(fail,10000);
+ save=w=>{queue[w]=(queue[w]||Promise.resolve()).then(()=>col.doc('w'+w).set({done:week(w)})).catch(()=>$('status').textContent='That tick did not save. Tap it again.')};
+ col.onSnapshot(q=>{
+  if(!ready&&q.metadata.fromCache&&!q.docs.length)return;
+  clearTimeout(timer);
+  q.docs.forEach(s=>Object.assign(done,s.data().done));
+  ready=true;jump();$('status').textContent='Progress saves to your account.';render();
+ },fail);
+})().catch(local);
+</script>
